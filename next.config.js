@@ -9,10 +9,8 @@ const nextConfig = {
   },
   env: {
     BASE_PATH: process.env.BASE_PATH, // pulls from .env file
-    CLOUDANT_URL: process.env.CLOUDANT_URL,
-    CLOUDANT_APIKEY: process.env.CLOUDANT_APIKEY,
-    CLOUDANT_DB_NAME: process.env.CLOUDANT_DB_NAME
-
+    // CLOUDANT_* must NOT be listed here: `env` inlines values at build time,
+    // which would override the ConfigMap/Secret values provided at runtime.
   },
   rewrites: async () => {
     return [

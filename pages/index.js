@@ -104,7 +104,7 @@ export default function Home() {
     let todo = {
       _id: uuidv4(),
       text: input,
-      fsinished: false,
+      finished: false,
     }
     let url = baseUrl + '/api/' + storePath;
     console.log(url);

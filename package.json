@@ -15,18 +15,18 @@
     "@ibm-cloud/cloudant": "^0.12.11",
     "@mui/icons-material": "^7.3.5",
     "@mui/material": "^7.3.5",
-    "@types/node": "^25.2.1",
-    "@types/react": "^19.2.13",
-    "@types/react-dom": "19.2.3",
-    "eslint": "^10.0.0",
-    "eslint-config-next": "^16.1.6",
     "next": "^16.1.6",
     "react": "^19.2.4",
     "react-dom": "^19.2.4",
-    "typescript": "5.9.3",
     "uuid": "^13.0.0"
   },
   "devDependencies": {
-    "baseline-browser-mapping": "^2.8.32"
+    "@types/node": "^25.2.1",
+    "@types/react": "^19.2.13",
+    "@types/react-dom": "19.2.3",
+    "baseline-browser-mapping": "^2.8.32",
+    "eslint": "^10.0.0",
+    "eslint-config-next": "^16.1.6",
+    "typescript": "5.9.3"
   }
 }

@@ -2,6 +2,7 @@
 const path = require('path')
 const nextConfig = {
   reactStrictMode: true,
+  output: 'standalone',
   basePath: process.env.BASE_PATH,
   //assetPrefix: process.env.BASE_PATH,
   turbopack: {

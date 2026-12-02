@@ -30,7 +30,7 @@ Local dev needs `.env.local` (git-ignored) with `CLOUDANT_URL`, `CLOUDANT_APIKEY
 
 The repo carries several parallel, partly redundant ways of deploying the same app; pick the one relevant to the task rather than editing all:
 
-- `Dockerfile` — multi-stage build on Red Hat UBI8 `nodejs-20` images, runs as non-root UID 1001, `npm ci` then `npm run build`, `CMD npm start`. `Dockerfile_alpine` is an older alternative.
+- `Dockerfile` — multi-stage build on Red Hat UBI8 `nodejs-20` images, runs as non-root UID 1001, `npm ci` then `npm run build`. Uses Next.js `output: 'standalone'`, so the runner stage copies only `.next/standalone`, `.next/static` and `public/` and starts with `node server.js` (not `npm start`). `Dockerfile_alpine` is an older alternative.
 - `kubernetes/`, `db_k8s/`, `k8s-ingress/` — plain Kubernetes manifests (numbered in apply order) for app, DB config/secret, and ingress.
 - `openshift/` — OpenShift templates (`template/`), `deploy-todo.sh -i <instance> -p <project> -d <db>` to stamp out an instance, and `openshift.md`. Uses ImageStream + BuildConfig (git → Dockerfile build).
 - `oc-kustomize/` — kustomize `base/` with an `overlays/rp` overlay; render with `cd oc-kustomize/build && kubectl kustomize ../overlays/rp > out.yaml`.

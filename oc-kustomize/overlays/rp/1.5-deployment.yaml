@@ -21,7 +21,7 @@ spec:
     spec:
       containers:
       - name: todo-db-nextjs
-        image: todo-db:latest
+        image: todo-app:latest
         ports:
         - containerPort: 3000
           name: todo
